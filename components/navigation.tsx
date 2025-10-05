@@ -2,22 +2,24 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { Menu, X, User } from "lucide-react"
+import { Menu, X, User, Globe } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-const navItems = [
-  { label: "Inicio", href: "/" },
-  { label: "Cómo usarlo", href: "/how-to" },
-  { label: "Aplicación", href: "/app" },
-  { label: "Equipo", href: "/team" },
-  { label: "Sobre el proyecto", href: "/about" },
-  { label: "Contacto", href: "/contact" },
-]
+import { useLanguage } from "@/lib/language-context"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [isAuthenticated] = useState(false)
+  const { language, setLanguage, t } = useLanguage()
+
+  const navItems = [
+    { label: t("nav.home"), href: "/" },
+    { label: t("nav.howTo"), href: "/how-to" },
+    { label: t("nav.app"), href: "/app" },
+    { label: t("nav.team"), href: "/team" },
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.contact"), href: "/contact" },
+  ]
 
   useEffect(() => {
     const handleScroll = () => {
@@ -67,16 +69,24 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
+            <button
+              onClick={() => setLanguage(language === "es" ? "en" : "es")}
+              className="ml-2 rounded-md px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10 hover:text-[#2EC4F1] flex items-center gap-1"
+              aria-label="Toggle language"
+            >
+              <Globe className="h-4 w-4" />
+              {language === "es" ? "EN" : "ES"}
+            </button>
             {isAuthenticated ? (
               <Button asChild variant="ghost" className="ml-4 text-white hover:bg-white/10 hover:text-[#2EC4F1]">
                 <Link href="/profile">
                   <User className="mr-2 h-4 w-4" />
-                  Perfil
+                  {t("nav.profile")}
                 </Link>
               </Button>
             ) : (
               <Button asChild className="ml-4 bg-[#2EC4F1] text-black hover:bg-[#2EC4F1]/90">
-                <Link href="/login">Iniciar sesión</Link>
+                <Link href="/login">{t("nav.login")}</Link>
               </Button>
             )}
           </div>
@@ -124,6 +134,16 @@ export function Navigation() {
                 {item.label}
               </Link>
             ))}
+            <button
+              onClick={() => {
+                setLanguage(language === "es" ? "en" : "es")
+                setIsOpen(false)
+              }}
+              className="rounded-md px-4 py-3 text-lg font-medium text-white transition-colors hover:bg-white/10 hover:text-[#2EC4F1] flex items-center gap-2"
+            >
+              <Globe className="h-5 w-5" />
+              {language === "es" ? "English" : "Español"}
+            </button>
           </div>
           <div className="mt-6">
             {isAuthenticated ? (
@@ -135,13 +155,13 @@ export function Navigation() {
               >
                 <Link href="/profile" onClick={() => setIsOpen(false)}>
                   <User className="mr-2 h-4 w-4" />
-                  Perfil
+                  {t("nav.profile")}
                 </Link>
               </Button>
             ) : (
               <Button asChild className="w-full bg-[#2EC4F1] text-black hover:bg-[#2EC4F1]/90" size="lg">
                 <Link href="/login" onClick={() => setIsOpen(false)}>
-                  Iniciar sesión
+                  {t("nav.login")}
                 </Link>
               </Button>
             )}

@@ -1,127 +1,170 @@
+"use client"
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Rocket, BarChart3, ThumbsUp, Sliders } from "lucide-react"
+import { useLanguage } from "@/lib/language-context"
 
 export default function HomePage() {
-  return (
-    <div className="bg-[#0A0A0A]">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#0B3D91] to-[#0A0A0A] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute left-1/4 top-1/4 h-64 w-64 rounded-full bg-[#6A0DAD] blur-3xl" />
-          <div className="absolute right-1/4 bottom-1/4 h-96 w-96 rounded-full bg-[#2EC4F1] blur-3xl" />
-        </div>
+  const { t } = useLanguage()
 
-        <div className="relative mx-auto max-w-7xl">
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-8">
+  return (
+    <div className="relative min-h-screen bg-[#0A0A0A]">
+      <div className="fixed inset-0 z-0">
+        <img src="/background.png" alt="Space background" className="h-full w-full object-cover" />
+        {/* Twinkling stars overlay */}
+        <div className="absolute inset-0">
+          {[...Array(50)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute h-1 w-1 rounded-full bg-white animate-twinkle"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+                animationDuration: `${2 + Math.random() * 2}s`,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      <section className="relative z-10 px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+            {/* Left content */}
             <div className="flex flex-col justify-center">
-              <h1 className="text-balance text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-                Explora exoplanetas con Machine Learning
+              <h1 className="text-balance text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
+                {t("home.hero.title")}
               </h1>
-              <p className="mt-6 text-pretty text-lg leading-relaxed text-[#A9A9A9]">
-                Descubre y predice características de exoplanetas usando modelos de Machine Learning avanzados. Una
-                plataforma educativa para explorar el universo con datos reales de NASA.
-              </p>
+              <p className="mt-6 text-pretty text-xl leading-relaxed text-white/80">{t("home.hero.description")}</p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Button asChild size="lg" className="bg-[#2EC4F1] text-black hover:bg-[#2EC4F1]/90">
-                  <Link href="/app">Probar ahora</Link>
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-[#2EC4F1] text-[#0B3D91] hover:bg-[#2EC4F1]/90 font-semibold text-lg px-8"
+                >
+                  <Link href="/app">{t("home.hero.tryNow")}</Link>
                 </Button>
                 <Button
                   asChild
                   size="lg"
                   variant="outline"
-                  className="border-white text-white hover:bg-white/10 bg-transparent"
+                  className="border-2 border-white text-white hover:bg-white/10 bg-transparent font-semibold text-lg px-8"
                 >
-                  <Link href="/how-to">Cómo funciona</Link>
+                  <Link href="/how-to">{t("home.hero.howItWorks")}</Link>
                 </Button>
               </div>
             </div>
 
+            {/* Right content - Planet with orbit */}
             <div className="relative flex items-center justify-center">
-              <div className="relative h-[400px] w-[400px]">
+              <div className="relative h-[500px] w-[500px]">
+                {/* Orbital rings */}
                 <div className="absolute inset-0 animate-spin-slow rounded-full border-2 border-dashed border-[#2EC4F1]/30" />
-                <div className="absolute inset-8 animate-spin-slower rounded-full border-2 border-dashed border-[#6A0DAD]/30" />
-                <img
-                  src="/exoplanet-space-illustration.jpg"
-                  alt="Exoplanet illustration"
-                  className="absolute inset-0 m-auto h-64 w-64 rounded-full object-cover"
-                />
+                <div className="absolute inset-12 animate-spin-slower rounded-full border-2 border-dashed border-[#6A0DAD]/30" />
+
+                {/* Central planet image */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <img
+                    src="/exoplanet-space-illustration.jpg"
+                    alt="Exoplanet"
+                    className="h-80 w-80 rounded-full object-cover shadow-2xl shadow-[#6A0DAD]/50"
+                  />
+                </div>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-20 flex justify-center">
+            <img src="/astronauta.png" alt="Astronaut" className="h-48 w-48 animate-float" />
+          </div>
+
+          <div className="mt-12 grid gap-6 sm:grid-cols-3">
+            {/* Logros card */}
+            <div className="group relative overflow-hidden rounded-3xl border-2 border-white/20 bg-gradient-to-br from-[#0B3D91]/80 to-[#6A0DAD]/80 backdrop-blur-sm p-8 text-center transition-transform hover:scale-105">
+              <div className="mb-4 flex justify-center">
+                <img src="/copa.png" alt="Logros" className="h-24 w-24" />
+              </div>
+              <h3 className="text-2xl font-bold text-white">{t("home.features.achievements")}</h3>
+              <p className="mt-2 text-sm text-white/70">{t("home.features.achievements.desc")}</p>
+            </div>
+
+            {/* Ranking card */}
+            <div className="group relative overflow-hidden rounded-3xl border-2 border-white/20 bg-gradient-to-br from-[#0B3D91]/80 to-[#6A0DAD]/80 backdrop-blur-sm p-8 text-center transition-transform hover:scale-105">
+              <div className="mb-4 flex justify-center">
+                <img src="/robot.png" alt="Ranking" className="h-24 w-24" />
+              </div>
+              <h3 className="text-2xl font-bold text-white">{t("home.features.ranking")}</h3>
+              <p className="mt-2 text-sm text-white/70">{t("home.features.ranking.desc")}</p>
+            </div>
+
+            {/* Simulador card */}
+            <div className="group relative overflow-hidden rounded-3xl border-2 border-white/20 bg-gradient-to-br from-[#0B3D91]/80 to-[#6A0DAD]/80 backdrop-blur-sm p-8 text-center transition-transform hover:scale-105">
+              <div className="mb-4 flex justify-center">
+                <img src="/planetita.png" alt="Simulador" className="h-24 w-24" />
+              </div>
+              <h3 className="text-2xl font-bold text-white">{t("home.features.simulator")}</h3>
+              <p className="mt-2 text-sm text-white/70">{t("home.features.simulator.desc")}</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Benefits Section */}
-      <section className="px-4 py-20 sm:px-6 lg:px-8">
+      <section className="relative z-10 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <h2 className="text-balance text-center text-3xl font-bold text-white sm:text-4xl">
-            ¿Por qué usar ExoPlanet ML?
+          <h2 className="text-balance text-center text-4xl font-bold text-white sm:text-5xl mb-4">
+            {t("home.benefits.title")}
           </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="border-[#2EC4F1]/20 bg-gradient-to-br from-[#0B3D91]/50 to-[#0A0A0A]">
-              <CardContent className="p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#2EC4F1]/20">
-                  <Rocket className="h-6 w-6 text-[#2EC4F1]" />
-                </div>
-                <h3 className="text-lg font-semibold text-white">Aprendizaje On-Demand</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A9A9A9]">
-                  Entrena modelos cuando quieras con datos actualizados de NASA
-                </p>
-              </CardContent>
-            </Card>
+          <p className="text-center text-xl text-white/70 mb-12">{t("home.benefits.subtitle")}</p>
 
-            <Card className="border-[#2EC4F1]/20 bg-gradient-to-br from-[#0B3D91]/50 to-[#0A0A0A]">
-              <CardContent className="p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#F9C80E]/20">
-                  <BarChart3 className="h-6 w-6 text-[#F9C80E]" />
-                </div>
-                <h3 className="text-lg font-semibold text-white">Métricas Detalladas</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A9A9A9]">
-                  Visualiza accuracy, F1-score, ROC-AUC y más para evaluar tus modelos
-                </p>
-              </CardContent>
-            </Card>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border-2 border-[#2EC4F1]/30 bg-gradient-to-br from-[#0B3D91]/60 to-[#0A0A0A]/60 backdrop-blur-sm p-6 transition-all hover:border-[#2EC4F1] hover:shadow-lg hover:shadow-[#2EC4F1]/20">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#2EC4F1]/20">
+                <span className="text-3xl">🚀</span>
+              </div>
+              <h3 className="text-xl font-bold text-white">{t("home.benefits.onDemand")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">{t("home.benefits.onDemand.desc")}</p>
+            </div>
 
-            <Card className="border-[#2EC4F1]/20 bg-gradient-to-br from-[#0B3D91]/50 to-[#0A0A0A]">
-              <CardContent className="p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#6A0DAD]/20">
-                  <ThumbsUp className="h-6 w-6 text-[#6A0DAD]" />
-                </div>
-                <h3 className="text-lg font-semibold text-white">Feedback Continuo</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A9A9A9]">
-                  Mejora los modelos con tu retroalimentación sobre las predicciones
-                </p>
-              </CardContent>
-            </Card>
+            <div className="rounded-2xl border-2 border-[#F9C80E]/30 bg-gradient-to-br from-[#0B3D91]/60 to-[#0A0A0A]/60 backdrop-blur-sm p-6 transition-all hover:border-[#F9C80E] hover:shadow-lg hover:shadow-[#F9C80E]/20">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#F9C80E]/20">
+                <span className="text-3xl">📊</span>
+              </div>
+              <h3 className="text-xl font-bold text-white">{t("home.benefits.metrics")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">{t("home.benefits.metrics.desc")}</p>
+            </div>
 
-            <Card className="border-[#2EC4F1]/20 bg-gradient-to-br from-[#0B3D91]/50 to-[#0A0A0A]">
-              <CardContent className="p-6">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#2EC4F1]/20">
-                  <Sliders className="h-6 w-6 text-[#2EC4F1]" />
-                </div>
-                <h3 className="text-lg font-semibold text-white">Ajuste Fino</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#A9A9A9]">
-                  Personaliza hiperparámetros para optimizar el rendimiento
-                </p>
-              </CardContent>
-            </Card>
+            <div className="rounded-2xl border-2 border-[#6A0DAD]/30 bg-gradient-to-br from-[#0B3D91]/60 to-[#0A0A0A]/60 backdrop-blur-sm p-6 transition-all hover:border-[#6A0DAD] hover:shadow-lg hover:shadow-[#6A0DAD]/20">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#6A0DAD]/20">
+                <span className="text-3xl">👍</span>
+              </div>
+              <h3 className="text-xl font-bold text-white">{t("home.benefits.feedback")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">{t("home.benefits.feedback.desc")}</p>
+            </div>
+
+            <div className="rounded-2xl border-2 border-[#2EC4F1]/30 bg-gradient-to-br from-[#0B3D91]/60 to-[#0A0A0A]/60 backdrop-blur-sm p-6 transition-all hover:border-[#2EC4F1] hover:shadow-lg hover:shadow-[#2EC4F1]/20">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-[#2EC4F1]/20">
+                <span className="text-3xl">⚙️</span>
+              </div>
+              <h3 className="text-xl font-bold text-white">{t("home.benefits.tuning")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/70">{t("home.benefits.tuning.desc")}</p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-[#2EC4F1]/20 bg-gradient-to-br from-[#0B3D91] to-[#6A0DAD] p-12 text-center">
-          <h2 className="text-balance text-3xl font-bold text-white sm:text-4xl">
-            Comienza a explorar el universo hoy
-          </h2>
-          <p className="mt-4 text-pretty text-lg text-[#A9A9A9]">
-            Únete a la comunidad de exploradores espaciales y descubre exoplanetas con IA
-          </p>
-          <Button asChild size="lg" className="mt-8 bg-[#2EC4F1] text-black hover:bg-[#2EC4F1]/90">
-            <Link href="/app">Empezar ahora</Link>
+      <section className="relative z-10 px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-4xl rounded-3xl border-2 border-[#2EC4F1]/30 bg-gradient-to-br from-[#0B3D91]/80 to-[#6A0DAD]/80 backdrop-blur-sm p-12 text-center shadow-2xl shadow-[#2EC4F1]/20">
+          <h2 className="text-balance text-4xl font-bold text-white sm:text-5xl">{t("home.cta.title")}</h2>
+          <p className="mt-6 text-pretty text-xl text-white/80">{t("home.cta.description")}</p>
+          <Button
+            asChild
+            size="lg"
+            className="mt-8 bg-[#2EC4F1] text-[#0B3D91] hover:bg-[#2EC4F1]/90 font-bold text-lg px-10 py-6"
+          >
+            <Link href="/app">{t("home.cta.button")}</Link>
           </Button>
         </div>
       </section>
