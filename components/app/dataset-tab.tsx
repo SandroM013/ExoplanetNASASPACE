@@ -65,15 +65,15 @@ export function DatasetTab() {
     <div className="space-y-6">
       <Card className="border-[#2EC4F1]/20 bg-card">
         <CardHeader>
-          <CardTitle className="text-white">Cargar Dataset</CardTitle>
-          <CardDescription>Sube un archivo CSV o usa una URL con datos de exoplanetas</CardDescription>
+          <CardTitle className="text-white">Load Dataset</CardTitle>
+          <CardDescription>Upload a CSV file or use a URL with exoplanet data</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* URL Input */}
           <div className="space-y-2">
             <Label htmlFor="data-url" className="flex items-center gap-2">
               <LinkIcon className="h-4 w-4" />
-              URL del Dataset
+              Dataset URL
             </Label>
             <div className="flex gap-2">
               <Input
@@ -97,7 +97,7 @@ export function DatasetTab() {
           <div className="space-y-2">
             <Label htmlFor="file-upload" className="flex items-center gap-2">
               <Upload className="h-4 w-4" />
-              Subir archivo CSV
+              Upload CSV File
             </Label>
             <div className="flex items-center justify-center rounded-lg border-2 border-dashed border-[#2EC4F1]/30 bg-[#0A0A0A]/50 p-8 transition-colors hover:border-[#2EC4F1]/50">
               <label htmlFor="file-upload" className="cursor-pointer text-center">
@@ -114,21 +114,21 @@ export function DatasetTab() {
       {dataLoaded && (
         <Card className="border-[#2EC4F1]/20 bg-card">
           <CardHeader>
-            <CardTitle className="text-white">Vista Previa de Datos</CardTitle>
-            <CardDescription>Primeras 10 filas del dataset cargado</CardDescription>
+            <CardTitle className="text-white">Data Preview</CardTitle>
+            <CardDescription>First 10 rows of the loaded dataset</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow className="border-[#2EC4F1]/20 hover:bg-[#0B3D91]/20">
-                    <TableHead className="text-white">Nombre</TableHead>
-                    <TableHead className="text-white">Radio (R⊕)</TableHead>
-                    <TableHead className="text-white">Período (días)</TableHead>
-                    <TableHead className="text-white">Masa estelar (M☉)</TableHead>
-                    <TableHead className="text-white">Temp. estelar (K)</TableHead>
-                    <TableHead className="text-white">Radio estelar (R☉)</TableHead>
-                    <TableHead className="text-white">Distancia (pc)</TableHead>
+                    <TableHead className="text-white">Name</TableHead>
+                    <TableHead className="text-white">Radius (R⊕)</TableHead>
+                    <TableHead className="text-white">Period (days)</TableHead>
+                    <TableHead className="text-white">Stellar Mass (M☉)</TableHead>
+                    <TableHead className="text-white">Stellar Temp. (K)</TableHead>
+                    <TableHead className="text-white">Stellar Radius (R☉)</TableHead>
+                    <TableHead className="text-white">Distance (pc)</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -148,8 +148,8 @@ export function DatasetTab() {
             </div>
             <div className="mt-4 rounded-lg bg-[#0B3D91]/20 p-4">
               <p className="text-sm text-[#A9A9A9]">
-                <span className="font-semibold text-white">Metadatos:</span> 3 filas cargadas • 7 columnas detectadas •
-                Columnas requeridas: ✓ pl_name, ✓ pl_rade, ✓ pl_orbper, ✓ st_mass, ✓ st_teff, ✓ st_rad, ✓ sy_dist
+                <span className="font-semibold text-white">Metadata:</span> 3 rows loaded • 7 columns detected •
+                Required columns: ✓ pl_name, ✓ pl_rade, ✓ pl_orbper, ✓ st_mass, ✓ st_teff, ✓ st_rad, ✓ sy_dist
               </p>
             </div>
           </CardContent>

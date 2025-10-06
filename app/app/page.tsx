@@ -14,7 +14,7 @@ export default function AppPage() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8">
           <h1 className="text-balance text-3xl font-bold text-white sm:text-4xl">Dashboard ML</h1>
-          <p className="mt-2 text-pretty text-[#A9A9A9]">Entrena modelos y predice características de exoplanetas</p>
+          <p className="mt-2 text-pretty text-[#A9A9A9]">Train models and predict exoplanet characteristics</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -29,13 +29,13 @@ export default function AppPage() {
               value="train"
               className="data-[state=active]:bg-[#6A0DAD] data-[state=active]:text-white data-[state=inactive]:text-[#A9A9A9]"
             >
-              Entrenar
+              Train
             </TabsTrigger>
             <TabsTrigger
               value="predict"
               className="data-[state=active]:bg-[#6A0DAD] data-[state=active]:text-white data-[state=inactive]:text-[#A9A9A9]"
             >
-              Predecir
+              Predict
             </TabsTrigger>
           </TabsList>
 

@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { ExternalLink } from "lucide-react"
+import image from "next/image"
 
 const teamMembers = [
   {
@@ -54,6 +55,18 @@ const teamMembers = [
   {
     name: "David",
     role: "PM/Fundamento",
+    image: "/professional-portrait.png",
+    affiliations: ["Observatorio Astronómico", "Research Institute"],
+    interests: ["Astronomía", "Gestión de Proyectos", "Investigación"],
+    social: {
+      orcid: "0000-0004-5678-9012",
+      linkedin: "david-astro",
+      email: "david@exoplanet.ml",
+    },
+  },
+  {
+    name: "Mijael Leo",
+    role: "Research",
     image: "/professional-portrait.png",
     affiliations: ["Observatorio Astronómico", "Research Institute"],
     interests: ["Astronomía", "Gestión de Proyectos", "Investigación"],
@@ -202,7 +215,7 @@ export default function TeamPage() {
         <div className="mt-16 rounded-lg border border-[#2EC4F1]/20 bg-[#0B3D91]/20 p-8 text-center">
           <h2 className="text-2xl font-bold text-white">¿Quieres unirte?</h2>
           <p className="mt-4 text-[#A9A9A9]">
-            Estamos siempre buscando colaboradores apasionados por la astronomía y el Machine Learning
+            Estamos siempre buscando colaboradores apasionados por la astronomía y el Machine Learning. ¡Contáctanos!
           </p>
         </div>
       </div>

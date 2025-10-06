@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Menu, X, User, Globe } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/lib/language-context"
@@ -54,8 +55,10 @@ export function Navigation() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 text-xl font-bold text-white">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#2EC4F1] to-[#6A0DAD]" />
-            <span>ExoPlanet ML</span>
+            <div className="h-8 w-8 rounded-full overflow-hidden bg-gradient-to-br from-[#2EC4F1] to-[#6A0DAD] flex items-center justify-center">
+              <Image src="/logoexi.png" alt="Exo-Tracer Logo" width={32} height={32} />
+            </div>
+            <span>Exo-Tracer</span>
           </Link>
 
           {/* Desktop Navigation */}

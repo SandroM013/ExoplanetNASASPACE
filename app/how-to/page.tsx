@@ -49,7 +49,7 @@ export default function HowToPage() {
                 <div className="order-2 flex items-center justify-center lg:order-1">
                   <div className="w-full space-y-4 rounded-lg border border-[#6A0DAD]/30 bg-[#0A0A0A]/50 p-6">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-white">Modelo</span>
+                      <span className="text-sm text-white">Model</span>
                       <span className="text-sm text-[#2EC4F1]">XGBoost</span>
                     </div>
                     <div className="h-2 w-full rounded-full bg-[#0A0A0A]">
