@@ -5,10 +5,10 @@ import image from "next/image"
 const teamMembers = [
   {
     name: "Sandro Martel",
-    role: "Tratamiento de datos",
-    image: "/professional-portrait.png",
-    affiliations: ["Universidad Nacional", "NASA Exoplanet Archive"],
-    interests: ["Data Science", "Astrofísica", "Python"],
+    role: "Data treatment, web montage",
+    image: "/Sandro.jpeg",
+    affiliations: ["UNMSM", "NASA Exoplanet Archive","ART-Ahack"],
+    interests: ["Data Science", "Astrophysics", "Python"],
     social: {
       orcid: "0000-0001-2345-6789",
       github: "sandromartel",
@@ -18,9 +18,9 @@ const teamMembers = [
   },
   {
     name: "Marko Zapata",
-    role: "Modelamiento",
-    image: "/professional-portrait.png",
-    affiliations: ["Instituto de Astrofísica", "ML Research Lab"],
+    role: "Research, Frontend, Design",
+    image: "/Marko.jpg",
+    affiliations: ["UNMSM", "GIBIOBES","ART-Ahack"],
     interests: ["Machine Learning", "Redes Neuronales", "Exoplanetas"],
     social: {
       orcid: "0000-0002-3456-7890",
@@ -29,10 +29,10 @@ const teamMembers = [
     },
   },
   {
-    name: "Bill Zapata",
-    role: "Frontend",
-    image: "/professional-portrait.png",
-    affiliations: ["Tech University", "Open Source Community"],
+    name: "Edward Zapata",
+    role: "Frontend, Data Filtering, Team Lead",
+    image: "/edward.jpg",
+    affiliations: ["UNMSM", "GMCAN","ART-Ahack"],
     interests: ["React", "UI/UX", "Visualización de Datos"],
     social: {
       github: "billzapata",
@@ -41,10 +41,10 @@ const teamMembers = [
     },
   },
   {
-    name: "Alexander",
-    role: "ML/Infraestructura",
-    image: "/professional-portrait.png",
-    affiliations: ["Cloud Computing Institute", "DevOps Academy"],
+    name: "Alexander Burgos",
+    role: "Model, Backend, Data analysis",
+    image: "/foto.jpeg",
+    affiliations: ["UNMSM", "DevOps Academy"],
     interests: ["MLOps", "Cloud Architecture", "Kubernetes"],
     social: {
       orcid: "0000-0003-4567-8901",
@@ -53,10 +53,10 @@ const teamMembers = [
     },
   },
   {
-    name: "David",
-    role: "PM/Fundamento",
-    image: "/professional-portrait.png",
-    affiliations: ["Observatorio Astronómico", "Research Institute"],
+    name: "David Salles",
+    role: "Research, Data analysis",
+    image: "/David.jpg",
+    affiliations: ["UNMSM", "Research Institute"],
     interests: ["Astronomía", "Gestión de Proyectos", "Investigación"],
     social: {
       orcid: "0000-0004-5678-9012",
@@ -66,9 +66,9 @@ const teamMembers = [
   },
   {
     name: "Mijael Leo",
-    role: "Research",
-    image: "/professional-portrait.png",
-    affiliations: ["Observatorio Astronómico", "Research Institute"],
+    role: "Research, Data analysis, Design",
+    image: "/Mijael.jpg",
+    affiliations: ["UNMSM", "Research Institute"],
     interests: ["Astronomía", "Gestión de Proyectos", "Investigación"],
     social: {
       orcid: "0000-0004-5678-9012",
